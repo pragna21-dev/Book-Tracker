@@ -1,0 +1,74 @@
+{
+  "books": [
+     {
+      "id": "1",
+      "title": "Let Us C",
+      "author": "Yashavant Kanetkar",
+      "status": "finished",
+      "rating": 5
+    },
+    {
+      "id": "2",
+      "title": "The C Programming Language",
+      "author": "Brian W. Kernighan",
+      "status": "reading",
+      "rating": 4
+    },
+    {
+      "id": "3",
+      "title": "Java: The Complete Reference",
+      "author": "Herbert Schildt",
+      "status": "to read",
+      "rating": 0
+    },
+    {
+      "id": "4",
+      "title": "JavaScript: The Good Parts",
+      "author": "Douglas Crockford",
+      "status": "reading",
+      "rating": 4
+    },
+    {
+      "id": "5",
+      "title": "Eloquent JavaScript",
+      "author": "Marijn Haverbeke",
+      "status": "finished",
+      "rating": 5
+    },
+    {
+      "id": "6",
+      "title": "Oracle Database 12c The Complete Reference",
+      "author": "Bob Bryla",
+      "status": "to read",
+      "rating": 0
+    },
+    {
+      "id": "7",
+      "title": "HTML and CSS: Design and Build Websites",
+      "author": "Jon Duckett",
+      "status": "reading",
+      "rating": 4
+    },
+    {
+      "id": "8",
+      "title": "You Don't Know JS Yet",
+      "author": "Kyle Simpson",
+      "status": "to read",
+      "rating": 0
+    },
+    {
+      "id": "9",
+      "title": "The Pragmatic Programmer",
+      "author": "David Thomas and Andrew Hunt",
+      "status": "finished",
+      "rating": 5
+    },
+    {
+      "id": "10",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "status": "to read",
+      "rating": 0
+    }
+  ]
+}
