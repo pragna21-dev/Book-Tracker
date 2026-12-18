@@ -76,20 +76,6 @@
       "status": "Finished",
       "rating": 5,
       "id": "ZzFBtGjONq0"
-    },
-    {
-      "title": "book1qq",
-      "author": "aaa",
-      "status": "To Read",
-      "rating": 1,
-      "id": "NSqaBbfJhvU"
-    },
-    {
-      "title": "1",
-      "author": "aaa",
-      "status": "Reading",
-      "rating": 1,
-      "id": "zOn-3iAjkz8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

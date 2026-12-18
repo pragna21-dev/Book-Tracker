@@ -49,7 +49,7 @@ function renderBooks(bookItems) {
           <button type="button" data-edit-book="${book.id}" class="cursor-pointer rounded-lg border border-indigo-200 px-3 py-2 text-indigo-700" aria-label="Edit ${title}" title="Edit">
               <i class="fa-solid fa-pen" aria-hidden="true"></i>
             </button>
-            <button type="button" class="rounded-lg border border-red-200 px-3 py-2 text-red-700 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Delete ${title}" title="Delete" disabled>
+            <button type="button" data-delete-book="${book.id}" class="cursor-pointer rounded-lg border border-red-200 px-3 py-2 text-red-700" aria-label="Delete ${title}" title="Delete">
               <i class="fa-solid fa-trash" aria-hidden="true"></i>
             </button>
           </div>
@@ -188,11 +188,36 @@ fields.forEach(([fieldId, errorId]) => {
   });
 });
 
-document.getElementById("books-list").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-edit-book]");
-  if (!button) return;
-  const selectedBook = books.find((book) => String(book.id) === button.dataset.editBook);
-  if (selectedBook) openBookForm(selectedBook);
+document.getElementById("books-list").addEventListener("click", async (event) => {
+  const editButton = event.target.closest("[data-edit-book]");
+  if (editButton) {
+    const selectedBook = books.find((book) => String(book.id) === editButton.dataset.editBook);
+    if (selectedBook) openBookForm(selectedBook);
+    return;
+  }
+
+  const deleteButton = event.target.closest("[data-delete-book]");
+  if (!deleteButton || !window.confirm("Are you sure you want to delete this book?")) return;
+
+  try {
+    const { deleteBook } = await import("../services/bookService.js");
+    await deleteBook(deleteButton.dataset.deleteBook);
+
+    books = books.filter((book) => String(book.id) !== deleteButton.dataset.deleteBook);
+    renderBooks(books);
+    updateStatistics(books);
+
+    if (books.length === 0) {
+      showBooksMessage("No books yet. Your library is empty.");
+    } else {
+      document.getElementById("books-message").classList.add("hidden");
+    }
+
+    showSuccessMessage("Book deleted successfully!");
+  } catch (error) {
+    console.error("Book deletion error:", error);
+    showBooksMessage(`Unable to delete the book. ${error.message} Please try again.`, true);
+  }
 });
 
 formPanel.addEventListener("click", (event) => {
