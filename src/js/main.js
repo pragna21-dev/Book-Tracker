@@ -60,16 +60,57 @@ function renderBooks(bookItems) {
 }
 
 function updateStatistics(bookItems) {
-  const counts = { "To Read": 0, Reading: 0, Finished: 0 };
+  const counts = { "to read": 0, reading: 0, finished: 0 };
+  const finishedBooks = [];
+
   bookItems.forEach((book) => {
-    if (counts[book.status] !== undefined) counts[book.status] += 1;
+    const status = String(book.status || "")
+      .trim()
+      .toLowerCase();
+    if (counts[status] !== undefined) counts[status] += 1;
+    if (status === "finished") finishedBooks.push(book);
   });
-  document.getElementById("stat-total").textContent = bookItems.length;
-  document.getElementById("stat-to-read").textContent = counts["To Read"];
-  document.getElementById("stat-reading").textContent = counts.Reading;
-  document.getElementById("stat-finished").textContent = counts.Finished;
-  const ratings = bookItems.filter((book) => book.status === "Finished" && Number(book.rating) > 0).map((book) => Number(book.rating));
-  document.getElementById("stat-average").textContent = ratings.length ? (ratings.reduce((total, rating) => total + rating, 0) / ratings.length).toFixed(1) : "0.0";
+
+  const averageRating = finishedBooks.length ? (finishedBooks.reduce((total, book) => total + (Number(book.rating) || 0), 0) / finishedBooks.length).toFixed(1) : "0.0";
+  const statusCardClass = "bg-white border border-slate-200 rounded-xl p-5 shadow-sm";
+  const statusCards = [
+    { status: "To Read", count: counts["to read"], description: "Waiting to read" },
+    { status: "Reading", count: counts.reading, description: "Currently reading" },
+    { status: "Finished", count: counts.finished, description: "Completed books" },
+  ];
+  const statusCardsHTML = statusCards
+    .map((card) => {
+      const backgroundColor = card.status === "Finished" ? "bg-emerald-50" : "bg-white";
+      const textColor = card.status === "Finished" ? "text-emerald-600" : card.status === "Reading" ? "text-blue-600" : "text-amber-600";
+
+      return `
+      <div class="${statusCardClass} ${backgroundColor}">
+        <p class="text-sm text-slate-500">${card.status}</p>
+        <h3 class="text-3xl font-bold ${textColor} mt-2">${card.count}</h3>
+        <p class="text-xs text-slate-400 mt-1">${card.description}</p>
+      </div>`;
+    })
+    .join("");
+
+  document.getElementById("statistics-container").innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-indigo-900 text-white rounded-xl p-5 shadow-sm">
+        <p class="text-sm text-indigo-200">Total Books</p>
+        <h3 class="text-3xl font-bold mt-2">${bookItems.length}</h3>
+        <p class="text-xs text-indigo-200 mt-1">Books in library</p>
+      </div>
+      ${statusCardsHTML}
+    </div>
+    <section class="bg-indigo-50 border border-indigo-100 rounded-xl p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="font-semibold text-indigo-950">Average Finished Book Rating</h2>
+        <p class="text-sm text-indigo-700 mt-1">Your average rating across completed books</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-3xl font-bold text-indigo-900">${averageRating}</span>
+        <span class="text-amber-500 text-xl">★★★★★</span>
+      </div>
+    </section>`;
 }
 
 function showBooksMessage(message, isError = false) {
