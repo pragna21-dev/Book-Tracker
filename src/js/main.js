@@ -29,7 +29,12 @@ const bookForm = document.getElementById("book-form");
 
 function renderBooks(bookItems) {
   const bookList = document.getElementById("books-list");
-  bookList.innerHTML = bookItems
+  const selectedStatus = document.getElementById("books-status-filter").value.toLowerCase();
+  const filteredBooks = selectedStatus === "all"
+    ? bookItems
+    : bookItems.filter((book) => String(book.status || "").trim().toLowerCase() === selectedStatus);
+
+  bookList.innerHTML = filteredBooks
     .map((book) => {
       const title = book.title || "Untitled book";
       const author = book.author || "Unknown author";
@@ -58,6 +63,8 @@ function renderBooks(bookItems) {
     })
     .join("");
 }
+
+document.getElementById("books-status-filter").addEventListener("change", () => renderBooks(books));
 
 function updateStatistics(bookItems) {
   const counts = { "to read": 0, reading: 0, finished: 0 };
